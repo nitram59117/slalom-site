@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Slalom — Living Culture</title>
+<meta name="robots" content="noindex">
+<script>/* anciennes adresses (ex. /fr/, /tickets) : retour vers la page d'accueil du site */
+var base = location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/';
+var to = /ticket|billet/i.test(location.pathname) ? '#billets' : /contact/i.test(location.pathname) ? '#contact' : '';
+location.replace(base + to);</script>
+<style>body{margin:0;background:#121212;color:#fff;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#2bd181}</style>
+</head>
+<body><p>Redirection vers <a href="/">Slalom</a>…</p></body>
+</html>
