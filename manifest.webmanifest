@@ -1,0 +1,22 @@
+{
+  "name": "Slalom — le club en 3D",
+  "short_name": "Slalom",
+  "description": "Prépare ta soirée à Slalom : le club en 3D, les billets et toutes les infos pratiques.",
+  "start_url": "./#accueil",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "lang": "fr",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Visite guidée", "url": "./#visite"},
+    {"name": "Billets", "url": "./#billets"},
+    {"name": "Infos pratiques", "url": "./#infos"}
+  ]
+}

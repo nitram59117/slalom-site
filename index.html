@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slalom — Living Culture</title>
+<meta name="description" content="Slalom, club et salle de concert à Lille. Visite le club en 3D, prends ton billet et trouve toutes les infos pratiques avant ta soirée.">
+<meta name="theme-color" content="#121212">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Slalom — Living Culture">
+<meta property="og:description" content="Le club en 3D, les billets et toutes les infos pour préparer ta soirée à Slalom.">
+<meta property="og:image" content="hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<script>/* polices Adobe du site : le kit n'est autorisé que sur slalomlille.com */
+if (/(^|\.)slalomlille\.com$/.test(location.hostname)) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://use.typekit.net/emo1xcy.css'; document.head.appendChild(l); }</script>
+<style>
+/* VOICE: celle de slalomlille.com — « Living Culture », capitales franches, tutoiement.
+   IDEA: le site actuel, plus un onglet Maps où le club devient une maquette néon qu'on visite, guidé pas à pas.
+   COLOUR and TYPE: #121212, blanc, vert Slalom #2BD181, rouge #FF5D5D ; ITC Avant Garde Gothic + Indivisible (kit Adobe du site), Adventor et Lato en secours. */
+@font-face{font-family:"Slalom Display";src:url(fonts/adventor-bold.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Slalom Display";src:url(fonts/adventor-regular.woff2) format("woff2");font-weight:300 500;font-display:swap}
+:root{--display:"itc-avant-garde-gothic-pro","Slalom Display",sans-serif;--text:indivisible,Lato,system-ui,sans-serif;color-scheme:dark;--bg:#121212;--panel:#1a1a1a;--panel2:#2d2d2d;--line:rgba(255,255,255,.1);--ink:#fff;--mute:rgba(255,255,255,.6);--acc:#2bd181;--red:#ff5d5d;--help:#ff3b5c;--top:64px;--bar:0px;--pad:max(12px,env(safe-area-inset-left))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text);overflow:hidden;-webkit-tap-highlight-color:transparent}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+button{-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3,.display{font-family:var(--display);text-transform:uppercase;font-weight:700;letter-spacing:-.01em;line-height:1.02;text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* en-tête et navigation */
+header{position:fixed;inset:0 0 auto;height:calc(var(--top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--pad) 0;display:flex;align-items:center;gap:12px;z-index:20;background:var(--bg)}
+.logo{border:0;background:none;padding:6px 4px;cursor:pointer;display:flex;flex:none}
+.wordmark{height:20px;width:auto;display:block}
+nav.tabs{display:flex;gap:4px}
+nav.tabs a{flex:none;padding:8px 15px;border-radius:100px;text-decoration:none;font-size:14px;min-height:40px;display:flex;align-items:center;gap:7px;color:#fff;transition:background .2s}
+nav.tabs a:hover{background:rgba(255,255,255,.07)}
+nav.tabs a[aria-current=page]{background:var(--acc);color:#000}
+nav.tabs svg{display:none;width:22px;height:22px;flex:none}
+.cta-top{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:100px;background:#fff;color:#000;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;transition:transform .2s}
+.cta-top:hover{transform:translateY(-1px)}
+.tab{position:fixed;inset:0;padding:calc(var(--top) + env(safe-area-inset-top)) var(--pad) calc(var(--pad) + var(--bar) + env(safe-area-inset-bottom))}
+.page{height:100%;overflow-y:auto;border-radius:26px;background:var(--panel);overscroll-behavior:contain}
+@media (max-width:760px){
+  :root{--bar:66px;--top:58px}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:rgba(18,18,18,.96);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+  nav.tabs a{flex-direction:column;justify-content:center;gap:3px;padding:4px 2px;min-height:54px;border-radius:14px;font-size:11px;font-weight:700;color:var(--mute)}
+  nav.tabs a[aria-current=page]{background:none;color:var(--acc)}
+  nav.tabs svg{display:block}
+  .wordmark{height:17px}
+  .cta-top{padding:7px 14px;font-size:13px;min-height:38px}
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+.sec{padding:clamp(40px,6vw,80px) 0}
+.sec+.sec{border-top:1px solid var(--line)}
+.kicker{font-size:14px;text-transform:uppercase;color:var(--acc);margin:0 0 10px;font-weight:700;letter-spacing:.04em}
+.big{font-size:clamp(34px,5.4vw,64px);margin:0 0 16px}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:62ch;color:rgba(255,255,255,.85);margin:0 0 8px}
+.lead.caps{text-transform:uppercase}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:100px;background:var(--acc);border:0;color:#000;font-weight:700;text-decoration:none;cursor:pointer;text-transform:uppercase;font-size:14px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(18,18,18,.7);border:1px solid var(--line);color:#fff}
+.btn.ghost:hover{border-color:var(--acc)}
+.btn.white{background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* accueil */
+.hero{position:relative;min-height:min(80vh,740px);display:grid;align-content:end;padding:28px;overflow:hidden;border-radius:26px 26px 0 0;background:#06070b}
+.hero>img,.hero video{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;z-index:0!important}
+.hero>img{animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.04) translateX(-1%)}to{transform:scale(1.1) translateX(1.5%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(6,7,11,.38);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(6,7,11,0) 35%,rgba(6,7,11,.45)),linear-gradient(180deg,rgba(6,7,11,0) 55%,rgba(6,7,11,.8));pointer-events:none}
+.hero>*{position:relative;z-index:2}
+.hero h1.lc{position:absolute;inset:0;z-index:2;margin:0;line-height:0;display:grid;place-items:center;padding:0 6% 60px;pointer-events:none}
+.hero h1.lc img{position:static;width:min(500px,62%);height:auto;object-fit:contain;filter:drop-shadow(0 12px 40px rgba(0,0,0,.55));animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both,glow 4s ease-in-out 1.2s infinite}
+@keyframes glow{50%{filter:drop-shadow(0 12px 40px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(43,209,129,.35))}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.hero-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pill{border:1px solid var(--line);background:rgba(18,18,18,.7);border-radius:100px;padding:8px 16px;font-size:13px;text-transform:uppercase;backdrop-filter:blur(8px);text-decoration:none}
+a.pill{display:inline-flex;gap:4px 8px;align-items:center;flex-wrap:wrap;transition:border-color .2s}
+.pill.next .k{color:var(--acc);font-weight:700}
+a.pill:hover{border-color:var(--acc)}
+.pill .live{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.pill b{font-weight:700}.pill span{color:var(--mute)}
+.first .howto{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.howto{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:10px;counter-reset:s}
+.howto li{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px 16px;counter-increment:s}
+.howto li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#000;display:grid;place-items:center;font-weight:800;font-size:14px}
+.howto b{display:block;font-size:15px;text-transform:uppercase;font-family:var(--display)}
+.howto span{font-size:14.5px;color:rgba(255,255,255,.75)}
+.shot{position:relative;display:block;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#06070b;border:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.shot:hover img{transform:scale(1.04)}
+.shot .play{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;background:var(--acc);color:#000;border-radius:100px;padding:8px 16px 8px 8px;font-weight:700;font-size:14px;text-transform:uppercase}
+.shot .play i{width:30px;height:30px;border-radius:50%;background:#000;color:var(--acc);display:grid;place-items:center;font-style:normal;font-size:12px}
+.p3-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 40px;flex-wrap:wrap;margin-bottom:22px}
+.p3-head .big{margin:0}.p3-head .lead{max-width:46ch;margin:0}
+.plan-shot{position:relative;display:block;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#07080d;border:1px solid var(--line);margin-bottom:16px}
+.plan-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.plan-shot:hover img{transform:scale(1.03)}
+.ps-open{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:rgba(18,18,18,.85);border:1px solid var(--line);border-radius:100px;padding:10px 18px;font-weight:700;font-size:14px;text-transform:uppercase;backdrop-filter:blur(8px);transition:background .2s,color .2s}
+.ps-open b{color:var(--acc);transition:transform .25s}
+.plan-shot:hover .ps-open{background:var(--acc);color:#000}.plan-shot:hover .ps-open b{color:#000;transform:translateX(4px)}
+@media(max-width:600px){.hero h1.lc img{width:78%}.hero h1.lc{padding-bottom:120px}.plan-shot{aspect-ratio:4/3}.ps-open{left:12px;right:12px;bottom:12px;justify-content:center}}
+.news{display:flex;justify-content:space-between;align-items:center;gap:18px 40px;flex-wrap:wrap}
+.news .big{margin:0;max-width:16ch}
+.news .btn{min-width:200px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:30px}
+.cat{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:22px;min-height:clamp(118px,14vw,160px);display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s}
+.cat:hover{transform:translateY(-4px);border-color:var(--acc)}
+.cat h3{font-size:26px;margin:0}.cat p{margin:16px 0 0;text-transform:uppercase;font-size:14px;color:rgba(255,255,255,.75)}
+.cat:nth-child(1) h3{color:var(--acc)}
+#artists{overflow:hidden;margin-top:6px;border-block:1px solid var(--line);padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track-a{display:flex;gap:22px;width:max-content;animation:defile 60s linear infinite;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(22px,3vw,34px);white-space:nowrap}
+.track-a i{font-style:normal;color:var(--acc)}
+@keyframes defile{to{transform:translateX(-50%)}}
+footer.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;padding:40px 0 30px;color:var(--mute);font-size:14px}
+footer.foot b{display:block;color:#fff;text-transform:uppercase;margin-bottom:8px}
+footer.foot a{display:block;text-decoration:none;padding:3px 0}
+footer.foot a:hover{color:#fff}
+/* billets */
+/* liste Shotgun officielle (réglages du widget fournis par Slalom) */
+body #shotgun-events-listing{--shotgun-muted:#f4f4f5;--shotgun-accent:#f4f4f5;--shotgun-accent-foreground:#ff765f;--shotgun-border:#e4e4e7;--shotgun-foreground:#09090b}
+.sg-wrap{margin-top:26px;background:#fff;color:#09090b;border-radius:22px;padding:clamp(14px,2.5vw,28px);opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.sg-wrap.ready{opacity:1;transform:none}
+.grid-ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px 16px;margin-top:26px}
+.ev{text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.art{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--p)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.poster{position:absolute;inset:0;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;color:#111;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.35),transparent 45%),repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 2px,transparent 2px 6px),var(--p);transition:transform .4s}
+.poster .pl{font-family:var(--display);font-weight:700;font-size:15px}
+.poster b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(22px,2.4vw,30px);line-height:.95;max-width:85%}
+.poster .pd{font-size:12px;font-weight:700;text-transform:uppercase}
+.ev:hover .art{outline:2px solid var(--acc);outline-offset:2px}
+.ev:hover .art img,.ev:hover .poster{transform:scale(1.04)}
+.evb b{display:block;font-size:14px;line-height:1.3}
+.evb em{display:block;font-style:normal;color:var(--red);font-size:13px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tags span{font-size:10.5px;text-transform:uppercase;border:1px solid var(--line);border-radius:100px;padding:2px 8px;color:rgba(255,255,255,.75)}
+.tags .free{border-color:var(--acc);color:var(--acc);font-weight:700}
+.note{margin-top:26px;color:var(--mute);font-size:14px;max-width:70ch}
+/* infos */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:22px 0}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.card>span{color:var(--acc);font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:.05em}
+.card b{font-family:var(--display);text-transform:uppercase;font-size:20px;line-height:1.1}
+.card p{margin:4px 0 0;font-size:15px;color:rgba(255,255,255,.8)}
+.card a.lnk{margin-top:auto;padding-top:10px;font-weight:700;font-size:14px;text-decoration:none;color:var(--acc)}
+.sec h2{font-size:clamp(26px,3.2vw,38px);margin:0 0 12px}
+.timeline{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;position:relative}
+.timeline li{position:relative;padding:0 0 22px 46px}
+.timeline li::before{content:"";position:absolute;left:15px;top:30px;bottom:0;width:2px;background:linear-gradient(var(--acc),rgba(43,209,129,.15))}
+.timeline li:last-child::before{display:none}
+.timeline .n{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--acc)}
+.timeline h3{margin:4px 0 6px;font-size:19px}
+.timeline p{margin:0;color:rgba(255,255,255,.82);max-width:68ch}
+.timeline .row{margin-top:10px}
+.mini-btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px;border-radius:100px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;transition:border-color .2s}
+.mini-btn:hover{border-color:var(--acc)}
+.mini-btn.red{border-color:rgba(255,59,92,.5)}
+.menus{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:18px}
+.menu-card{display:flex;align-items:center;gap:14px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;transition:border-color .2s,transform .2s}
+.menu-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.menu-card img{width:64px;height:84px;object-fit:cover;border-radius:8px;flex:none;background:#000}
+.menu-card b{display:block;font-family:var(--display);text-transform:uppercase;font-size:17px}
+.menu-card span{color:var(--mute);font-size:14px}
+table.carres-t{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+.carres-t th,.carres-t td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}
+.carres-t th{color:var(--mute);font-weight:400;font-size:13px;text-transform:uppercase}
+.carres-t td:first-child{font-weight:700}
+ul.rules{padding-left:20px;margin:12px 0 0}ul.rules li{margin:8px 0;color:rgba(255,255,255,.85)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px 0;font-weight:700;font-size:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--acc);transition:transform .25s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 16px;color:rgba(255,255,255,.82);max-width:70ch}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;min-height:100%;padding:12px}
+.coords{background:#000;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;min-height:420px}
+.coords h1{font-size:clamp(30px,4vw,44px);margin:0}
+.coords>p{margin:0;color:rgba(255,255,255,.8)}
+.coords .rows{margin-top:auto;display:grid;gap:14px}
+.coords a,.coords span.r{display:flex;gap:12px;align-items:center;text-decoration:none;font-size:15px}
+.coords small{color:var(--mute)}
+.ico{flex:none;width:34px;height:34px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-size:15px}
+.socials{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.socials a{border:1px solid var(--line);border-radius:100px;padding:8px 14px;font-size:13px;text-decoration:none}
+.socials a:hover{border-color:var(--acc)}
+form.cf{padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 22px;align-content:start}
+form.cf label{display:flex;flex-direction:column;font-size:13px;color:var(--mute)}
+form.cf .wide{grid-column:1/-1}
+form.cf input,form.cf textarea{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.25);padding:12px 0;font-size:16px;color:#fff;outline:none;border-radius:0}
+form.cf input:focus,form.cf textarea:focus{border-bottom-color:var(--acc)}
+form.cf textarea{min-height:140px;resize:vertical}
+form.cf .btn{margin-top:16px;justify-self:start}
+#contact-done{grid-column:1/-1;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:10px}
+#contact-done p{margin:0 0 10px}
+#contact-done pre{white-space:pre-wrap;font:14px/1.5 var(--text);background:var(--panel);border-radius:12px;padding:12px;margin:0 0 12px;max-height:180px;overflow:auto}
+@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}.coords{min-height:auto}form.cf{grid-template-columns:minmax(0,1fr);padding:18px 8px}}
+/* maps */
+#stage{position:relative;height:100%;overflow:hidden;touch-action:none;border-radius:26px;background:#07080d;-webkit-user-select:none;user-select:none}
+#stage canvas{display:block;width:100%;height:100%}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;translate:-50% -100%;transition:opacity .2s;will-change:transform}
+.pin .lbl{background:rgba(18,18,18,.8);border:1px solid var(--line);padding:5px 12px;border-radius:100px;font-size:13px;font-weight:700;white-space:nowrap;backdrop-filter:blur(8px);animation:pop .45s cubic-bezier(.2,1.4,.4,1) backwards;transition:opacity .2s,scale .2s,background .2s}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.pin .dot{order:2;width:11px;height:11px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(43,209,129,.25),0 0 12px var(--acc);transition:transform .2s}
+.pin.on .lbl,.pin:hover .lbl{background:var(--acc);border-color:var(--acc);color:#000}
+.pin.on .dot{transform:scale(1.35)}
+.pin.compact .lbl{opacity:0;scale:.5;pointer-events:none}
+.pin.compact:hover .lbl,.pin.compact:focus-visible .lbl{opacity:1;scale:1}
+.pin.mini .lbl{font-size:12px;padding:3px 9px;background:rgba(10,26,102,.8);border-color:rgba(90,130,255,.45)}
+.pin.mini .dot{width:7px;height:7px;background:#5a82ff;box-shadow:0 0 10px #5a82ff}
+.pin.mini.on .lbl,.pin.mini:hover .lbl{background:#5a82ff;color:#000}
+.pin.aide .lbl{background:var(--help);border-color:var(--help);color:#fff;font-size:16px;font-weight:800;padding:0;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;box-shadow:0 0 14px rgba(255,59,92,.7)}
+.pin.aide .dot{display:none}
+.pin.aide.on .lbl{transform:scale(1.25)}
+.mode{position:absolute;top:12px;left:50%;translate:-50% 0;display:flex;background:rgba(18,18,18,.78);border:1px solid var(--line);border-radius:100px;padding:4px;z-index:5;backdrop-filter:blur(10px)}
+.mode button{border:0;background:none;padding:8px 15px;border-radius:100px;font-size:14px;min-height:40px;cursor:pointer;color:var(--mute);white-space:nowrap;transition:background .2s,color .2s}
+.mode button[aria-pressed=true]{background:#fff;color:#000;font-weight:700}
+#sheet{position:absolute;z-index:10;background:var(--panel);border:1px solid var(--line);padding:22px;transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow-y:auto;overscroll-behavior:contain}
+#sheet h2{margin:0 0 8px;font-size:32px;line-height:1.05;padding-right:36px}
+#sheet p{margin:0 0 14px;color:rgba(255,255,255,.85)}
+#sheet .tag{margin:0 0 6px;color:var(--acc);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+#sheet .sub-t{margin:4px 0 8px;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+#sheet .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.05);font-size:26px;line-height:1;cursor:pointer;color:#fff}
+#sheet .btn{width:100%;margin-top:10px}
+#sheet .btn+.btn{margin-top:8px}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.fact span{color:var(--mute)}.fact b{text-align:right}
+.lanes{display:grid;gap:8px;margin:14px 0}
+.lane{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:10px 12px;background:var(--bg)}
+.lane b{display:block}.lane span{font-size:14px;color:rgba(255,255,255,.75)}
+.steps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.steps b{display:block;font-size:15px}.steps span{font-size:14px;color:rgba(255,255,255,.72)}
+.carres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 4px}
+.carre{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;font-size:13px}
+.carre b{font-size:15px}.carre span{color:var(--mute)}.carre em{font-style:normal;color:var(--acc);font-weight:700}
+.sublist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.sublist button{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;min-height:44px;cursor:pointer;font-size:14px;font-weight:700}
+.sublist button:hover{border-color:var(--acc)}
+.sublist i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--acc);font-style:normal}
+.sublist i.s-aide,.s-aide{width:20px;height:20px;border-radius:50%;background:var(--help);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;font-style:normal;line-height:1;flex:none}
+.menu-btn{justify-content:flex-start!important;gap:10px}
+.menu-btn small{margin-left:auto;font-weight:400;text-transform:none;opacity:.7;white-space:nowrap}
+.mb-ico{width:26px;height:26px;border-radius:50%;background:#000;color:var(--acc);display:grid;place-items:center;font-size:13px}
+@media (min-width:821px){#sheet{top:66px;right:14px;width:380px;max-height:calc(100% - 160px);border-radius:22px;transform:translateX(calc(100% + 40px))}#sheet.open{transform:none}}
+@media (max-width:820px){#sheet{left:0;right:0;bottom:0;max-height:60%;border-radius:22px 22px 0 0;transform:translateY(105%);padding-bottom:22px}#sheet.open{transform:none}#sheet h2{font-size:27px}#sheet.peek{max-height:38%}}
+#loader{position:absolute;inset:0;z-index:30;display:grid;place-content:center;gap:16px;background:#07080d;text-align:center;transition:opacity .5s;justify-items:center;padding:20px}
+#loader.done{opacity:0;pointer-events:none}
+#loader p{margin:0;color:var(--mute);text-transform:uppercase;font-size:13px;max-width:34ch;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.ld-s{--p:0%;position:relative;width:min(132px,32vw);aspect-ratio:276/334;animation:float 3s ease-in-out infinite}
+.ld-line{position:absolute;inset:0;width:100%;height:100%;opacity:.4}
+.ld-fill{position:absolute;inset:0;background:linear-gradient(0deg,#2bd181,#9dffcf);-webkit-mask:url(img/s-fill.png) center/contain no-repeat;mask:url(img/s-fill.png) center/contain no-repeat;clip-path:inset(calc(100% - var(--p)) 0 0 0);transition:clip-path .4s cubic-bezier(.2,.8,.2,1)}
+.ld-s.ready .ld-fill{background:#fff}
+.ld-s.ready{animation:float 3s ease-in-out infinite,pop-s .5s cubic-bezier(.2,1.4,.4,1)}
+.ld-lc{width:min(240px,58vw);height:auto;opacity:.92}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes pop-s{50%{transform:scale(1.12)}}
+.legend{position:absolute;left:14px;top:14px;z-index:6;width:208px;background:rgba(12,12,14,.72);border:1px solid rgba(255,255,255,.08);border-radius:16px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.lg-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:none;padding:13px 16px 11px;cursor:pointer;min-height:44px;color:rgba(255,255,255,.55);font:600 11px/1 var(--text);letter-spacing:.16em;text-transform:uppercase}
+.lg-toggle svg{width:14px;height:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1);opacity:.7}
+.legend.open .lg-toggle svg{transform:rotate(180deg)}
+.lg-body{display:none;padding:0 6px 8px;border-top:1px solid rgba(255,255,255,.06)}
+.legend.open .lg-body{display:block;animation:enter .35s both}
+.lg-cats{display:grid;gap:1px;padding-top:6px}
+.lg-cats button{position:relative;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.82);border:0;background:none;border-radius:10px;padding:9px 10px;cursor:pointer;text-align:left;min-height:40px;font:500 14px/1.2 var(--text);letter-spacing:.01em;transition:background .2s,color .2s,opacity .2s}
+.lg-cats button svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:rgba(255,255,255,.5);transition:color .2s}
+.lg-cats button[data-cat=help] svg{color:#ff5d6e}
+.lg-cats button:hover{background:rgba(255,255,255,.045);color:#fff}
+.lg-cats button:hover svg{color:#fff}
+.lg-cats button[data-cat=help]:hover svg{color:#ff7d8b}
+.lg-cats button::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--acc);transform:scaleY(0);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.lg-cats button .lg-go{margin-left:auto;width:14px;height:14px;opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s;color:rgba(255,255,255,.4)}
+.lg-cats button:hover .lg-go{opacity:1;transform:none}
+.legend.filtering .lg-cats button{opacity:.45}
+.legend.filtering .lg-cats button.on{opacity:1;color:#fff;background:rgba(43,209,129,.08)}
+.legend.filtering .lg-cats button.on::before{transform:none}
+.legend.filtering .lg-cats button.on svg{color:var(--acc)}
+.tour-btn{position:absolute;right:12px;top:12px;z-index:6;display:flex;align-items:center;gap:8px;border:0;border-radius:100px;padding:8px 16px 8px 8px;min-height:44px;background:var(--acc);color:#000;font-weight:700;cursor:pointer;animation:ping 2.4s infinite;transition:background .2s}
+.tour-btn .tb-ico{width:28px;height:28px;border-radius:50%;background:#000;color:var(--acc);display:grid;place-items:center;font-size:11px}
+body.touring .tour-btn{display:none}
+body.touring #pins{opacity:0;pointer-events:none}
+#pins{transition:opacity .4s}
+.hint{position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:4;margin:0;max-width:calc(100% - 24px);font-size:13px;color:var(--mute);background:rgba(14,15,20,.7);border:1px solid var(--line);border-radius:16px;padding:7px 14px;backdrop-filter:blur(8px);transition:opacity .4s;pointer-events:none}
+body.touring .hint,body.used .hint,body.sheet-open .hint{opacity:0}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(43,209,129,.55)}70%{box-shadow:0 0 0 14px rgba(43,209,129,0)}100%{box-shadow:0 0 0 0 rgba(43,209,129,0)}}
+.tourcard{position:absolute;left:50%;bottom:16px;translate:-50% 0;z-index:8;width:min(540px,calc(100% - 24px));background:rgba(16,17,23,.94);border:1px solid var(--line);border-radius:24px;padding:16px 18px;backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.tourcard.swap .tb-name,.tourcard.swap .tb-text{animation:enter .45s cubic-bezier(.2,.8,.2,1) both}
+.tc-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.tb-step{font-weight:800;color:var(--acc);font-size:13px}
+.tc-kicker{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tc-top .tb-stop{margin-left:auto}
+.tb-name{margin:0 0 6px;font-size:clamp(22px,3vw,28px)}
+.tb-text{margin:0 0 12px;color:rgba(255,255,255,.86);font-size:15px;min-height:3em}
+.tc-ctl{display:flex;align-items:center;gap:8px}
+.tc-ctl button,.tc-top button{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;font-size:16px;color:#fff}
+.tc-ctl button:disabled{opacity:.3;cursor:default}
+.tc-ctl .tb-play{background:var(--acc);color:#000;border:0;font-size:13px}
+.tb-bar{flex:1 1 60px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.tb-bar i{display:block;height:100%;width:0;background:var(--acc)}
+.tc-ctl .tb-more{width:auto;padding:0 14px;border-radius:100px;font-size:13px;font-weight:700}
+.tb-end{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tb-end .btn{flex:1 1 180px;min-height:44px}
+.tb-lc{flex:0 0 100%;width:min(260px,70%);max-width:min(260px,70%);height:auto;margin:2px 0 6px}
+body.sheet-open .tourcard{opacity:0;pointer-events:none;translate:-50% 20px}
+.tourcard{transition:opacity .25s,translate .25s}
+@media (max-width:820px){
+  .legend{top:62px;width:auto;min-width:148px}
+  .legend.open{width:200px}
+  .mode{max-width:calc(100% - 24px)}
+  .tour-btn{top:auto;bottom:12px;right:12px}
+  body.sheet-open .tour-btn{display:none}
+  .hint{left:12px;right:150px;translate:none;text-align:left;bottom:14px}
+  .tourcard{bottom:8px;width:calc(100% - 16px);padding:14px 16px}
+  .tb-text{font-size:14.5px}
+  }
+@media (max-width:480px){.mode button{padding:8px 10px;font-size:13px}#stage,.page{border-radius:20px}header{gap:6px}.hero{padding:18px}}
+.tab:not([hidden]) .page,.tab:not([hidden]) #stage{animation:enter .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}
+/* carte du bar */
+.menu-viewer{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);display:grid;place-items:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));opacity:0;transition:opacity .25s}
+.menu-viewer.open{opacity:1}
+.mv-box{width:min(460px,100%);height:min(100%,920px);display:flex;flex-direction:column;background:#000;border:1px solid var(--line);border-radius:24px;overflow:hidden;transform:translateY(20px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.menu-viewer.open .mv-box{transform:none}
+.mv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 10px 18px;border-bottom:1px solid var(--line)}
+.mv-title{margin:0;font-family:var(--display);text-transform:uppercase;font-weight:700;font-size:15px}
+.mv-page{margin:0;color:var(--acc);font-size:13px}
+.mv-close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:24px;cursor:pointer;flex:none}
+.mv-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+.mv-track::-webkit-scrollbar{display:none}
+.mv-track figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-y:auto;padding:8px}
+.mv-track img{max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:8px}
+.mv-track figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mv-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
+.mv-foot>button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:22px;cursor:pointer}
+.mv-foot>button:disabled{opacity:.3;cursor:default}
+.mv-dots{display:flex;gap:6px}
+.mv-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.25);cursor:pointer;transition:width .25s}
+.mv-dots button.on{background:var(--acc);width:22px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-mode="plan">
+<header>
+  <button class="logo" id="home" type="button" aria-label="Slalom, accueil"><svg class="wordmark" role="img" aria-label="Slalom" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 213" fill="#fff"><path d="m138.54,61.51c-2.27-2.14-4.62-4.36-6.97-6.7-12.54-12.49-20.46-24.81-23.65-50.61l-.52-4.16h-46.7v4.76c0,33.33,14.09,60.25,48.57,92.91,10.15,9.75,14.85,18.75,14.85,28.34,0,21.84-17.04,39.64-37.98,39.64s-36.91-16.01-38.74-38.92l-.36-4.36H0l.16,4.91c1.99,56.32,45.31,85.77,87.03,85.77,44.83,0,84.16-39.32,84.16-84.15,0-36.07-14.49-49.9-32.85-67.38l.04-.04h0Z"/><path d="m234.13,0h-43.95v211.73h112.55v-41.38h-68.6V0Z"/><path d="m389.11,0l-80.78,211.73h46.62l21.9-57.95h60.55l21.9,57.95h46.9L425.46,0h-36.35Zm3.18,112.44l15.09-44.71,14.93,44.71h-30.02Z"/><path d="m555.96,0h-43.95v211.73h112.55v-41.38h-68.59V0h0Z"/><path d="m729.14,0c-59.36,0-105.82,47.4-105.82,107.93,0,26.48,11.39,52.99,31.17,72.69,20.23,20.1,46.42,31.15,73.85,31.15,29.34,0,56.53-10.82,76.6-30.44,20.34-19.9,31.53-47.13,31.53-76.69,0-27.78-10.99-53.94-30.93-73.64C785.36,11.06,758.21.08,729.1.08l.04-.08h0Zm.8,171.34c-30.89,0-63.7-23.23-63.7-66.23,0-21.13,15.88-64.68,64.97-64.68,34.4,0,62.42,29.61,62.42,65.99,0,40.67-32.37,64.96-63.7,64.96v-.04h.01Z"/><path d="m967.53,137.61L913.43,0h-58.12v211.73h43.95V75.86l54.62,135.87h27.59l54.58-136.42v136.42h43.95V0h-58.09l-54.38,137.61h0Z"/></svg></button>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#accueil" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+    <a href="#maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>Maps</a>
+    <a href="#billets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>Billets</a>
+    <a href="#infos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Infos</a>
+    <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a>
+  </nav>
+  <a class="cta-top" href="https://shotgun.live/venues/slalom-lille/door?utm_source=door-checkout" target="_blank" rel="noopener">Acheter un billet <span aria-hidden="true">↗</span></a>
+</header>
+
+<section class="tab" id="accueil" aria-label="Accueil">
+  <div class="page">
+    <div class="hero">
+      <img class="hero-alt" src="hero.jpg" alt="" hidden>
+      <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="img/video-poster.jpg" aria-label="Living Culture, la vidéo de Slalom">
+        <source src="living-culture.mp4" type="video/mp4">
+      </video>
+      <h1 class="lc"><img src="img/slalom-living-culture.webp" alt="Slalom — living culture" width="1400" height="533" fetchpriority="high"></h1>
+      <div class="hero-row">
+        <div class="row">
+          <span class="pill">84 rue de Trévise — Lille</span>
+          <a class="pill next" id="next-ev" href="#billets" target="_blank" rel="noopener" hidden><i class="live" aria-hidden="true"></i><span class="k">Prochaine soirée</span><b></b><span class="d"></span><span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="btn ghost" href="#maps">Le plan 3D</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="sec plan3d reveal">
+        <div class="p3-head">
+          <div><p class="kicker">Le plan 3D</p><h2 class="big">Visite le club avant d'y être</h2></div>
+          <p class="lead">Les files d'attente, le vestiaire, les bars, la scène, les carrés, le fumoir, les toilettes et les points d'aide : tout est sur le plan.</p>
+        </div>
+        <a class="plan-shot" href="#visite" data-tour aria-label="Ouvrir le plan 3D"><img src="plan.jpg" alt="Le plan 3D de Slalom avec ses repères" loading="eager"><span class="ps-open">Ouvrir le plan 3D <b aria-hidden="true">→</b></span></a>
+        <div class="row"><a class="btn" href="#visite" data-tour>▶ Lancer la visite guidée</a><a class="btn ghost" href="#maps" data-explore>Explorer librement</a></div>
+      </div>
+      <div class="sec">
+        <p class="lead caps">Slalom est un lieu où chacun peut se retrouver, explorer et vivre des moments inoubliables.</p>
+      </div>
+      <div class="sec first reveal">
+        <div>
+          <p class="kicker">Première fois à Slalom ?</p>
+          <h2 class="big">On te fait visiter</h2>
+          <p class="lead">En une minute, la visite guidée te montre le chemin de la file d'attente jusqu'au dancefloor : le vestiaire, les bars, les toilettes et où trouver de l'aide.</p>
+          <ol class="howto">
+            <li><div><b>Prends ton billet</b><span>Sur Shotgun, avant la soirée. Tu passes ensuite par la file Préventes.</span></div></li>
+            <li><div><b>Prépare ta pièce d'identité</b><span>Elle est contrôlée à la porte avec ton billet et ton sac.</span></div></li>
+            <li><div><b>Repère le club en 3D</b><span>Vestiaire, bars, fumoir, toilettes : tu sauras où aller en arrivant.</span></div></li>
+            <li><div><b>Profite, on veille sur toi</b><span>Neuf points d'aide et une équipe de safers toute la nuit.</span></div></li>
+          </ol>
+          <div class="row"><a class="btn" href="#visite" data-tour>▶ Lancer la visite guidée</a><a class="btn ghost" href="#infos">Toutes les infos pratiques</a></div>
+        </div>
+        
+      </div>
+      <div class="sec reveal">
+        <p class="kicker">Club et concert</p>
+        <h2 class="big">Une maison pour tous les styles</h2>
+        <p class="lead">Plus qu'un club ou une salle de concert, Slalom est un véritable espace d'échange. Il accueille régulièrement des tournages de films, de séries, de clips, des soirées à thème, des événements privés et des conférences.</p>
+        <div class="cats">
+          <div class="cat"><h3>Club</h3><p>Un dancefloor ouvert toute la nuit, à tous les styles.</p></div>
+          <div class="cat"><h3>Concert</h3><p>Un lieu de musique pour tous les genres et toutes les performances.</p></div>
+          <div class="cat"><h3>Tournage</h3><p>Un espace adapté aux tournages et productions.</p></div>
+        </div>
+      </div>
+      <div class="sec reveal">
+        <p class="kicker">Agenda</p>
+        <h2 class="big">Événements à venir</h2>
+        <p class="lead">Des soirées club électrisantes aux performances live intimes, chaque événement est une nouvelle expérience.</p>
+        <div class="grid-ev" id="ev-next"></div>
+        <p style="margin-top:26px"><a class="btn" href="#billets">Tous les événements et billets</a></p>
+      </div>
+      <div class="sec">
+        <p class="kicker">Ils sont passés au club</p>
+        <h2 class="big">De la scène locale aux têtes d'affiche</h2>
+      </div>
+    </div>
+    <div id="artists"></div>
+    <div class="wrap">
+      <div class="sec news reveal">
+        <div><p class="kicker">Newsletter</p><h2 class="big">Reçois les infos et les events en exclu</h2></div>
+        <a class="btn" href="https://sibforms.com/serve/MUIFAMdu37RlfgpUSFt8PveRTjD_DACgcwGYSoQaOAJX1nqPL-uZNwRRIKkgp9c4d5NAGvYvq-SRCe5IHwCwSl8pJw0z5lKCZxWUXNvBbVpdvWT1uUQ-LLefarGS3Qc1OpfzL-HoLTh-b36ctOMmf_caq1j7BBGkQVblNfxSLb6nCNzkdyAvk0-Qf-YeA3F0nPXbEmfB42_kInSV" target="_blank" rel="noopener">Newsletter ↗</a>
+      </div><footer class="foot">
+      <div><b>Contact</b><a href="mailto:hello@slalomlille.com">hello@slalomlille.com</a><a href="#contact">Formulaire de contact</a><a href="https://sibforms.com/serve/MUIFAMdu37RlfgpUSFt8PveRTjD_DACgcwGYSoQaOAJX1nqPL-uZNwRRIKkgp9c4d5NAGvYvq-SRCe5IHwCwSl8pJw0z5lKCZxWUXNvBbVpdvWT1uUQ-LLefarGS3Qc1OpfzL-HoLTh-b36ctOMmf_caq1j7BBGkQVblNfxSLb6nCNzkdyAvk0-Qf-YeA3F0nPXbEmfB42_kInSV" target="_blank" rel="noopener">Newsletter ↗</a></div>
+      <div><b>Pages</b><a href="#accueil">Accueil</a><a href="#maps">Maps</a><a href="#billets">Billets</a><a href="#infos">Infos pratiques</a><a href="#contact">Contact</a></div>
+      <div><b>Slalom</b>84 rue de Trévise<br>59000 Lille, France<a href="https://slalomlille.com/fr/" target="_blank" rel="noopener">slalomlille.com ↗</a><a href="https://slalomlille.com/legal/fr/" target="_blank" rel="noopener">Mentions légales ↗</a></div>
+    </footer></div>
+  </div>
+</section>
+
+<section class="tab" id="maps" aria-label="Maps, le club en 3D" hidden>
+  <div id="stage">
+    <div id="pins"></div>
+    <div class="mode" role="group" aria-label="Type de vue">
+      <button type="button" data-mode="plan" aria-pressed="true">Vue d'ensemble</button>
+      <button type="button" data-mode="2d" aria-pressed="false">Vue 2D</button>
+    </div>
+    <div class="legend" id="legend">
+      <button class="lg-toggle" type="button" aria-expanded="false" aria-controls="lg-body"><span>Légende</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="lg-body" id="lg-body"><div class="lg-cats"></div></div>
+    </div>
+    <button class="tour-btn" id="tour-btn" type="button" aria-pressed="false"><span class="tb-ico" aria-hidden="true">▶</span><span class="tb-lbl">Visite guidée</span></button>
+    <div class="tourcard" id="tourbar" role="region" aria-label="Visite guidée" aria-live="polite" hidden>
+      <div class="tc-top"><span class="tb-step">1 / 11</span><span class="tc-kicker">Visite guidée</span><button class="tb-stop" type="button" aria-label="Quitter la visite">✕</button></div>
+      <h3 class="tb-name"></h3>
+      <p class="tb-text"></p>
+      <div class="tb-end" hidden><img class="tb-lc" src="img/slalom-living-culture.webp" alt="Slalom — living culture"><a class="btn" href="https://shotgun.live/venues/slalom-lille/door?utm_source=door-checkout" target="_blank" rel="noopener">Acheter un billet ↗</a><button class="btn ghost tb-free" type="button">Explorer librement</button></div>
+      <div class="tc-ctl">
+        <button class="tb-prev" type="button" aria-label="Étape précédente">‹</button>
+        <button class="tb-play" type="button" aria-label="Pause">❚❚</button>
+        <button class="tb-next" type="button" aria-label="Étape suivante">›</button>
+        <span class="tb-bar" aria-hidden="true"><i></i></span>
+        <button class="tb-more" type="button">Détails</button>
+      </div>
+    </div>
+    <aside id="sheet" aria-live="polite"></aside>
+    <p class="hint" id="hint"></p>
+    <div id="loader" role="progressbar" aria-label="Chargement du plan 3D" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="ld-s" id="ld-logo" aria-hidden="true"><img class="ld-line" src="img/s-line.png" alt=""><i class="ld-fill"></i></div>
+      <img class="ld-lc" src="img/slalom-living-culture.webp" alt="Slalom — living culture">
+      <p id="load-pct">0 %</p>
+      <button class="btn ghost" id="load-retry" type="button" hidden>Réessayer</button>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="billets" aria-label="Billets" hidden>
+  <div class="page"><div class="wrap"><div class="sec">
+    <p class="kicker" style="text-align:center">Billetterie Shotgun</p>
+    <h1 class="big" style="text-align:center">Tous les événements et billets</h1>
+    <p style="text-align:center;margin:0 0 6px"><a class="btn" href="https://shotgun.live/venues/slalom-lille/door?utm_source=door-checkout" target="_blank" rel="noopener">Acheter un billet ↗</a></p>
+    <div class="sg-wrap" id="sg-wrap" hidden><section id="shotgun-events-listing"></section></div>
+    <div class="grid-ev" id="ev-all"></div>
+    <p class="note">Billetterie propulsée par Shotgun. Avec ton billet, tu passes par la file Préventes Shotgun devant le club. Un empêchement ? Revends ton billet directement sur Shotgun : il n'y a pas de remboursement après la soirée.</p>
+  </div><footer class="foot">
+      <div><b>Contact</b><a href="mailto:hello@slalomlille.com">hello@slalomlille.com</a><a href="#contact">Formulaire de contact</a><a href="https://sibforms.com/serve/MUIFAMdu37RlfgpUSFt8PveRTjD_DACgcwGYSoQaOAJX1nqPL-uZNwRRIKkgp9c4d5NAGvYvq-SRCe5IHwCwSl8pJw0z5lKCZxWUXNvBbVpdvWT1uUQ-LLefarGS3Qc1OpfzL-HoLTh-b36ctOMmf_caq1j7BBGkQVblNfxSLb6nCNzkdyAvk0-Qf-YeA3F0nPXbEmfB42_kInSV" target="_blank" rel="noopener">Newsletter ↗</a></div>
+      <div><b>Pages</b><a href="#accueil">Accueil</a><a href="#maps">Maps</a><a href="#billets">Billets</a><a href="#infos">Infos pratiques</a><a href="#contact">Contact</a></div>
+      <div><b>Slalom</b>84 rue de Trévise<br>59000 Lille, France<a href="https://slalomlille.com/fr/" target="_blank" rel="noopener">slalomlille.com ↗</a><a href="https://slalomlille.com/legal/fr/" target="_blank" rel="noopener">Mentions légales ↗</a></div>
+    </footer></div></div>
+</section>
+
+<section class="tab" id="infos" aria-label="Infos pratiques" hidden>
+  <div class="page"><div class="wrap">
+    <div class="sec">
+      <p class="kicker">Tout savoir avant de venir</p>
+      <h1 class="big">Infos pratiques</h1>
+      <p class="lead">Même si c'est ta première fois, tu sauras où aller : l'essentiel, ta soirée pas à pas, les cartes des bars, les carrés et les réponses aux questions qu'on nous pose le plus.</p>
+      <div class="toc"><a class="mini-btn" href="#i-soiree" data-scroll>Ta soirée pas à pas</a><a class="mini-btn" href="#i-bars" data-scroll>Cartes des bars</a><a class="mini-btn" href="#i-carres" data-scroll>Carrés VIP</a><a class="mini-btn" href="#i-faq" data-scroll>Questions</a></div>
+      <div class="cards">
+        <div class="card"><span>Adresse</span><b>84 rue de Trévise</b><p>59000 Lille. Métro Porte de Valenciennes (ligne 2), juste à côté.</p><a class="lnk" href="https://www.google.com/maps/search/?api=1&query=Slalom+84+rue+de+Tr%C3%A9vise+59000+Lille" target="_blank" rel="noopener">Itinéraire ↗</a></div>
+        <div class="card"><span>Horaires</span><b>Minuit – 6 h</b><p>Le plus souvent. L'horaire exact de chaque soirée ou concert est indiqué sur son billet.</p><a class="lnk" href="#billets">Voir l'agenda →</a></div>
+        <div class="card"><span>À prévoir</span><b>Billet + pièce d'identité</b><p>Contrôlés à la porte, avec ton sac.</p><a class="lnk" href="#maps" data-zone="entree">Voir l'entrée en 3D →</a></div>
+        <div class="card"><span>Vestiaire</span><b>2 € l'article</b><p>Par cintre ou par accessoire. Capote de verre : 1 €.</p><a class="lnk" href="#maps" data-zone="vestiaire">Voir le vestiaire en 3D →</a></div>
+      </div>
+    </div>
+    <div class="sec" id="i-soiree">
+      <p class="kicker">Première fois ?</p>
+      <h2>Ta soirée pas à pas</h2>
+      <p class="lead">Le chemin d'une soirée à Slalom, de chez toi jusqu'au dancefloor. Chaque étape se retrouve dans la 3D.</p>
+      <ol class="timeline">
+        <li><span class="n">1</span><h3>Avant de venir</h3><p>Prends ton billet sur Shotgun. Un empêchement ? Revends-le sur Shotgun : pas de remboursement après la soirée.</p><div class="row"><a class="mini-btn" href="https://shotgun.live/venues/slalom-lille/door?utm_source=door-checkout" target="_blank" rel="noopener">Acheter un billet ↗</a></div></li>
+        <li><span class="n">2</span><h3>Devant le club</h3><p>Deux files séparées par des barrières. <b>Préventes Shotgun</b> côté façade si tu as ton billet ; <b>Fastline</b> côté rue pour les carrés VIP, les listes et le paiement sur place.</p><div class="row"><a class="mini-btn" href="#maps" data-zone="entree">Voir les files en 3D</a></div></li>
+        <li><span class="n">3</span><h3>À la porte</h3><p>L'équipe vérifie ton billet ou ta réservation, ta pièce d'identité et ton sac.</p></li>
+        <li><span class="n">4</span><h3>Le vestiaire</h3><p>Le local en face du couloir d'entrée : 2 € par cintre ou par accessoire, capote de verre à 1 € pour protéger ton verre. Garde bien ton ticket.</p><div class="row"><a class="mini-btn" href="#maps" data-zone="vestiaire">Voir le vestiaire</a></div></li>
+        <li><span class="n">5</span><h3>Dans la salle</h3><p>Le bar à cocktails à droite en arrivant, le dancefloor et la scène, le bar central face à la scène, les carrés VIP le long des hublots, puis le fumoir et les toilettes sur la gauche.</p><div class="row"><a class="mini-btn" href="#maps" data-zone="dancefloor">Dancefloor</a><a class="mini-btn" href="#maps" data-zone="bar-cocktails">Bar à cocktails</a><a class="mini-btn" href="#maps" data-zone="fumoir">Fumoir</a><a class="mini-btn" href="#maps" data-zone="toilettes">Toilettes</a></div></li>
+        <li><span class="n">6</span><h3>Si tu as besoin d'aide</h3><p>Neuf points d'aide, repérés par une croix rouge, aux bars, au vestiaire, à la billetterie, à la régie et aux toilettes. Les safers t'accueillent et peuvent t'accompagner au calme dans la safe zone.</p><div class="row"><a class="mini-btn red" href="#maps" data-zone="aide">Voir les points d'aide</a></div></li>
+        <li><span class="n">7</span><h3>Le retour</h3><p>Une borne éthylotest est à ta disposition avant de reprendre la route.</p></li>
+      </ol>
+      <div class="row" style="margin-top:8px"><a class="btn" href="#visite" data-tour>▶ Faire la visite guidée en 3D</a></div>
+    </div>
+    <div class="sec" id="i-bars">
+      <p class="kicker">Boire un verre</p>
+      <h2>Les cartes des bars</h2>
+      <p class="lead">Bières, softs, cocktails et bouteilles : les cartes en vigueur, page par page.</p>
+      <div class="menus">
+        <button class="menu-card" type="button" data-menu="rond"><img src="cartes/rond-2.webp" alt="" loading="lazy"><div><b>Bar à cocktails</b><span>Bières, softs, cocktails, premium · 3 pages</span></div></button>
+        <button class="menu-card" type="button" data-menu="central"><img src="cartes/central-1.webp" alt="" loading="lazy"><div><b>Bar central et bar VIP</b><span>Bouteilles, bières, softs, cocktails · 4 pages</span></div></button>
+      </div>
+    </div>
+    <div class="sec" id="i-carres">
+      <p class="kicker">Espace VIP</p>
+      <h2>Les carrés</h2>
+      <p class="lead">Cinq carrés le long des hublots, avec leur bar. Chaque carré est accompagné toute la soirée par une personne de l'équipe bar.</p>
+      <table class="carres-t">
+        <thead><tr><th scope="col">Carré</th><th scope="col">Capacité</th><th scope="col">Minimum</th></tr></thead>
+        <tbody>
+          <tr><td>Horizon</td><td>Grand carré · 15 pers.</td><td>3 bouteilles</td></tr>
+          <tr><td>Serenity</td><td>Grand carré · 15 pers.</td><td>3 bouteilles</td></tr>
+          <tr><td>Bella Vita</td><td>Carré central · 8 pers.</td><td>2 bouteilles</td></tr>
+          <tr><td>Rêverie</td><td>Petit carré · 6 pers.</td><td>2 bouteilles</td></tr>
+          <tr><td>Perle Noire</td><td>Petit carré · 6 pers.</td><td>2 bouteilles</td></tr>
+          <tr><td>Mange-debout</td><td>4 pers.</td><td>1 bouteille</td></tr>
+        </tbody>
+      </table>
+      <div class="row"><a class="btn" href="https://app.clubmetrics.cloud/p/slalom" target="_blank" rel="noopener">Réserver un carré ↗</a><a class="btn ghost" href="#maps" data-zone="vip">Voir les carrés en 3D</a></div>
+    </div>
+    <div class="sec faq" id="i-faq">
+      <p class="kicker">Questions fréquentes</p>
+      <h2>On te répond</h2>
+      <details><summary>Je n'ai pas de billet, je peux venir ?</summary><p>Le plus simple est de prendre ton billet sur Shotgun avant de venir. Selon la soirée, le paiement sur place est possible : il passe par la file Fastline, côté rue.</p></details>
+      <details><summary>Quelle file prendre en arrivant ?</summary><p>Avec un billet Shotgun : la file Préventes, côté façade. Pour un carré VIP, une liste ou le paiement sur place : la Fastline, côté rue.</p></details>
+      <details><summary>J'ai un empêchement, je suis remboursé ?</summary><p>Tu peux revendre ton billet directement sur Shotgun. Il n'y a pas de remboursement après la soirée.</p></details>
+      <details><summary>Où laisser ma veste ?</summary><p>Au vestiaire, le local en face du couloir d'entrée : 2 € par cintre ou par accessoire.</p></details>
+      <details><summary>Je peux fumer ?</summary><p>Oui, dans le fumoir intérieur, reconnaissable à son grand damier noir et blanc.</p></details>
+      <details><summary>Je ne me sens pas bien ou une situation me gêne</summary><p>Va au point d'aide le plus proche (croix rouge sur le plan) ou à n'importe quel bar : l'équipe et les safers prennent le relais, au calme si besoin.</p></details>
+      <details><summary>Comment réserver un carré ?</summary><p>En ligne, sur la page de réservation des carrés.</p></details>
+      <details><summary>Comment venir ?</summary><p>Métro ligne 2, station Porte de Valenciennes, juste à côté du club, au 84 rue de Trévise à Lille.</p></details>
+    </div>
+    <footer class="foot">
+      <div><b>Contact</b><a href="mailto:hello@slalomlille.com">hello@slalomlille.com</a><a href="#contact">Formulaire de contact</a><a href="https://sibforms.com/serve/MUIFAMdu37RlfgpUSFt8PveRTjD_DACgcwGYSoQaOAJX1nqPL-uZNwRRIKkgp9c4d5NAGvYvq-SRCe5IHwCwSl8pJw0z5lKCZxWUXNvBbVpdvWT1uUQ-LLefarGS3Qc1OpfzL-HoLTh-b36ctOMmf_caq1j7BBGkQVblNfxSLb6nCNzkdyAvk0-Qf-YeA3F0nPXbEmfB42_kInSV" target="_blank" rel="noopener">Newsletter ↗</a></div>
+      <div><b>Pages</b><a href="#accueil">Accueil</a><a href="#maps">Maps</a><a href="#billets">Billets</a><a href="#infos">Infos pratiques</a><a href="#contact">Contact</a></div>
+      <div><b>Slalom</b>84 rue de Trévise<br>59000 Lille, France<a href="https://slalomlille.com/fr/" target="_blank" rel="noopener">slalomlille.com ↗</a><a href="https://slalomlille.com/legal/fr/" target="_blank" rel="noopener">Mentions légales ↗</a></div>
+    </footer>
+  </div></div>
+</section>
+
+<section class="tab" id="contact" aria-label="Contact" hidden>
+  <div class="page"><div class="contact">
+    <div class="coords">
+      <h1>Coordonnées</h1>
+      <p>Une question, une demande ? Écris-nous avec ce formulaire, on te répond par mail.</p>
+      <div class="rows">
+        <a href="https://wa.me/33648793232" target="_blank" rel="noopener"><span class="ico">☏</span><span>WhatsApp <small>(uniquement pour les réservations de tables)</small></span></a>
+        <a href="mailto:hello@slalomlille.com"><span class="ico">@</span><span>hello@slalomlille.com</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Slalom+84+rue+de+Tr%C3%A9vise+59000+Lille" target="_blank" rel="noopener"><span class="ico">⌖</span><span>84 rue de Trévise, Lille <small>Métro Porte de Valenciennes</small></span></a>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/slalom.lille/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@slalom.lille" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/Slalom.Lille/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/channel/UC-64XZr3gD5_dQ3JulHEuCQ" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://shotgun.live/fr/venues/slalom-lille" target="_blank" rel="noopener">Shotgun</a>
+      </div>
+    </div>
+    <form class="cf" id="contact-form">
+      <label>Prénom<input name="prenom" autocomplete="given-name" required></label>
+      <label>Nom<input name="nom" autocomplete="family-name" required></label>
+      <label>Adresse e-mail<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+      <label>Téléphone<input name="tel" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <label class="wide">Objet<input name="objet" required></label>
+      <label class="wide">Message<textarea name="message" required></textarea></label>
+      <button class="btn wide" type="submit">Envoyer</button>
+      <div id="contact-done" hidden>
+        <p>Ton application mail s'ouvre avec le message prêt à partir vers <b>hello@slalomlille.com</b>. Si rien ne s'ouvre, utilise le bouton ou copie le message.</p>
+        <pre></pre>
+        <div class="row"><a class="btn" href="mailto:hello@slalomlille.com">Ouvrir mon mail ↗</a><button class="btn ghost" id="contact-copy" type="button">Copier le message</button></div>
+      </div>
+    </form>
+  </div></div>
+</section>
+
+<div class="menu-viewer" id="menu-viewer" hidden role="dialog" aria-modal="true" aria-label="Carte du bar">
+  <div class="mv-box">
+    <div class="mv-head"><div><p class="mv-title">Carte</p><p class="mv-page"></p></div><button class="mv-close" type="button" aria-label="Fermer la carte">×</button></div>
+    <div class="mv-track"></div>
+    <div class="mv-foot"><button class="mv-prev" type="button" aria-label="Page précédente">‹</button><div class="mv-dots"></div><button class="mv-next" type="button" aria-label="Page suivante">›</button></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
